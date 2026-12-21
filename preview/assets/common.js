@@ -107,3 +107,15 @@
     $$('.cl').forEach(s => io.observe(s));
   }
 }
+
+/* advisory board profiles */
+{
+  const open = id => { const d = document.getElementById(id); if (d && d.showModal) { d.showModal(); document.documentElement.style.overflow = 'hidden'; } };
+  document.querySelectorAll('[data-dlg]').forEach(b => b.addEventListener('click', () => open(b.dataset.dlg)));
+  document.querySelectorAll('dialog.bio').forEach(d => {
+    const close = () => d.close();
+    d.querySelector('.bio-x').addEventListener('click', close);
+    d.addEventListener('click', e => { if (e.target === d) close(); });
+    d.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+  });
+}

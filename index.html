@@ -52,8 +52,12 @@ em.s{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:
 .proc .eyebrow{color:#fff}.proc .eyebrow::before{background:#fff}
 .proc p{color:#ffe7dc!important}
 .proc .rail{background:#ffffff40!important}.proc .rail i{background:#fff!important}
-.proc .dot{background:var(--field)!important;border-color:#ffffffaa!important}
-.proc .st.lit .dot{background:#fff!important;color:var(--field)!important;box-shadow:0 0 0 8px #ffffff2a!important}
+.proc .dot{background:var(--field)!important;border-color:#ffffffaa!important;isolation:isolate;transition:color .5s .15s,border-color .5s,box-shadow .6s!important}
+.proc .dot::before{content:"";position:absolute;inset:-1px;border-radius:50%;background:#fff;transform:scale(0);transition:transform .7s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.proc .st.lit .dot::before{transform:scale(1)}
+.proc .st.lit .dot{animation:dotpulse 1.1s ease-out}
+@keyframes dotpulse{0%{box-shadow:0 0 0 0 #ffffffaa}60%{box-shadow:0 0 0 18px #ffffff00}100%{box-shadow:0 0 0 8px #ffffff2a}}
+.proc .st.lit .dot{color:var(--field)!important;border-color:#fff!important;box-shadow:0 0 0 8px #ffffff2a!important}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;font:600 16px/1 Inter,sans-serif;text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .3s,background .3s,color .3s,border-color .3s}
 .btn:hover{transform:translateY(-2px)}
 .btn.white{background:#fff;color:var(--navy)}
@@ -500,6 +504,18 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   </div>
 </section>
 
+<section class="band tint chap net">
+  <div class="wrap">
+    <div class="eyebrow">Our network</div>
+    <h2 class="sw" style="max-width:20ch">We work with the people who make cooperation happen.</h2>
+    <div class="grid3">
+      <div class="nc rise tilt"><b>Africa</b><div class="k">Partners on the ground</div><p>Our partners work directly with governments, development programmes and local enterprises across the continent, from humanitarian action and agriculture to energy and infrastructure.</p></div>
+      <div class="nc rise tilt" style="--d:.1s"><b>Global</b><div class="k">Finance, research and institutions</div><p>For each mandate we bring in the development finance, technology and research partners that fit it best, wherever in the world they sit.</p></div>
+      <div class="nc rise tilt" style="--d:.2s"><b>India</b><div class="k">Our home base</div><p>Direct access to manufacturers, technology firms and institutions that want to grow in Africa and across the Global South.</p></div>
+    </div>
+  </div>
+</section>
+
 <section class="band light chap sec" id="sectors">
   <div class="wrap">
     <div class="top">
@@ -535,18 +551,6 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <div class="st"><div class="dot">2</div><h3>Map the landscape</h3><p>We map the people, the rules and the money on each side: ministries, regulators, financiers, local partners.</p></div>
       <div class="st"><div class="dot">3</div><h3>Open doors and structure</h3><p>Introductions through channels the other side already trusts, then terms and financing that every party can sign.</p></div>
       <div class="st"><div class="dot">4</div><h3>Deliver</h3><p>We remain accountable through contracts, approvals and implementation, until the project is operating.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band light chap net">
-  <div class="wrap">
-    <div class="eyebrow">Our network</div>
-    <h2 class="sw" style="max-width:20ch">We work with the people who make cooperation happen.</h2>
-    <div class="grid3">
-      <div class="nc rise tilt"><b>Africa</b><div class="k">Partners on the ground</div><p>Our partners work directly with governments, development programmes and local enterprises across the continent, from humanitarian action and agriculture to energy and infrastructure.</p></div>
-      <div class="nc rise tilt" style="--d:.1s"><b>Global</b><div class="k">Finance, research and institutions</div><p>For each mandate we bring in the development finance, technology and research partners that fit it best, wherever in the world they sit.</p></div>
-      <div class="nc rise tilt" style="--d:.2s"><b>India</b><div class="k">Our home base</div><p>Direct access to manufacturers, technology firms and institutions that want to grow in Africa and across the Global South.</p></div>
     </div>
   </div>
 </section>
@@ -865,7 +869,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
   /* ---------- scroll engine ---------- */
   const chaps = $$('.chap'), hero = $('.hero'), hdr = $('#hdr'), bar = $('#bar');
-  const rail = $('#rail'), steps = $('#steps'), sts = $$('.st'), words = $('#words'), persons = $$('.person');
+  const rail = $('#rail'), steps = $('#steps'), sts = $$('.proc .st'), words = $('#words'), persons = $$('.person');
   let ticking = false;
   const update = () => {
     ticking = false;

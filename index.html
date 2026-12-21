@@ -418,6 +418,33 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .wa svg{width:28px;height:28px}
 @media(max-width:600px){.wa span{display:none}.wa{padding:0 14px}}
 
+/* mobile polish */
+@media(max-width:600px){
+  .band{padding-block:64px}
+  .nav{height:64px}.nav .logo img{height:38px}
+  .links{top:64px}.links a{font-size:17px}
+  .hero{padding-top:28px}
+  .hero .lead{margin:20px 0 26px;font-size:16px}
+  .hero .cta .btn{flex:1 1 auto;justify-content:center}
+  .lbl{font-size:10.5px;padding:5px 8px}
+  .hint{font-size:12px}
+  .stats div{padding:18px 0}
+  .stats div:last-child{padding-bottom:48px}
+  .sx.flow .sx-img{min-height:300px}
+  .sx.flow .sx-stage{gap:14px}
+  .pn .ph{height:210px}
+  .nv-frame,.net-viz{max-width:100%}
+  .por{max-width:100%}
+  .wa{width:52px;height:52px;padding:0;justify-content:center;right:14px;bottom:max(14px,env(safe-area-inset-bottom,0px))}
+  .wa svg{width:26px;height:26px}
+  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 20px}
+  footer .wrap>:first-child{grid-column:1/-1}
+  footer .wrap>:last-child:nth-child(4){grid-column:1/-1}
+}
+@media(max-width:380px){
+  .hero h1{font-size:38px}
+  .band{padding-inline:16px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marq .tr,.flow{animation:none}*{transition-duration:0s!important;animation-duration:0s!important}}
 .flow{animation:fl 6s linear infinite}@keyframes fl{to{stroke-dashoffset:-448}}
 </style>
@@ -1060,9 +1087,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
         ['London',51.51,-0.13],['Paris',48.86,2.35],['Geneva',46.2,6.14],['Berlin',52.52,13.4],
         ['Dubai',25.2,55.27],['Riyadh',24.71,46.68],['Singapore',1.35,103.82],['Jakarta',-6.2,106.85],['Dhaka',23.81,90.41],['Beijing',39.9,116.4],['Tokyo',35.68,139.69],
         ['São Paulo',-23.55,-46.63],['Buenos Aires',-34.6,-58.38],['Mexico City',19.43,-99.13],['Bogotá',4.71,-74.07],['New York',40.71,-74.0],['Washington',38.9,-77.04],['Toronto',43.65,-79.38],
-        ['Sydney',-33.87,151.21],['Brasília',-15.79,-47.88]
+        ['Sydney',-33.87,151.21],['Brasília',-15.79,-47.88],
+        ['Kingston',17.97,-76.79],['Port of Spain',10.65,-61.51],['Bridgetown',13.1,-59.62],['Santo Domingo',18.49,-69.93],['Nassau',25.05,-77.35],
+        ['Moscow',55.76,37.62],['Shanghai',31.23,121.47],['Tehran',35.69,51.39],['Abu Dhabi',24.45,54.38],
+        ['Frankfurt',50.11,8.68],['Luxembourg',49.61,6.13],['Amsterdam',52.37,4.9],
+        ['Seoul',37.57,126.98],['Kuala Lumpur',3.14,101.69],['Manila',14.6,120.98],['Bangkok',13.76,100.5],['Hanoi',21.03,105.85],['Auckland',-36.85,174.76]
       ].map(([n, la, lo, hub]) => ({ n, hub, p: v3(la, lo, R * 1.004) }));
-      const LABELS = ['India','Nairobi','Lagos','Johannesburg','Dubai','Singapore','São Paulo','New York','Cairo','Tokyo','Sydney','Mexico City'];
+      const LABELS = ['India','Nairobi','Lagos','Johannesburg','Dubai','Singapore','São Paulo','New York','Cairo','Tokyo','Sydney','Kingston','London','Moscow','Shanghai','Seoul'];
       const labels = [], mats = [];
       C.forEach(c => {
         const m = new T.Mesh(new T.CircleGeometry(c.hub ? 0.026 : 0.015, 24), new T.MeshBasicMaterial({ color: c.hub ? css('--red') : new T.Color(0xffffff), side: T.DoubleSide }));
@@ -1093,10 +1124,10 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
           a.curve = new T.QuadraticBezierCurve3(A, mid, B);
           const arr = g.attributes.position.array; a.curve.getPoints(SEG).forEach((v, k) => { arr[k * 3] = v.x; arr[k * 3 + 1] = v.y; arr[k * 3 + 2] = v.z; });
           g.attributes.position.needsUpdate = true; g.computeBoundingSphere();
-          a.dur = 2.4 + d * 1.2; a.t = 0;
+          a.dur = 5.2 + d * 2.6; a.t = -Math.random() * .25;
           mat.color.copy(p.hub || q.hub ? css('--sky') : new T.Color(0xffffff));
         };
-        a.spawn(); a.t = RM ? .5 : -Math.random() * 1.2; arcs.push(a);
+        a.spawn(); a.t = RM ? .5 : -Math.random() * .9; arcs.push(a);
       }
 
       const baseY = -(30 + 90) * Math.PI / 180;

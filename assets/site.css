@@ -839,6 +839,10 @@ dialog.bio[open]{animation:bioin .55s cubic-bezier(.2,.7,.2,1)}
 @keyframes m-fade{from{opacity:0}to{opacity:1}}
 @media(min-width:961px){.links a{white-space:nowrap}}
 @media(min-width:1321px) and (max-width:1600px){.links{gap:22px}.lang{margin-left:18px;margin-right:12px}}
+.bh-faces.duo{grid-template-columns:1fr 1fr;max-width:460px;gap:18px}.bh-faces.duo img{grid-column:auto!important;grid-row:auto!important;height:auto!important;filter:none;border:3px solid #ffffff22}.bh-faces.duo img:nth-child(2){transform:translateY(48px)}
+@media(max-width:700px){.bh-faces.duo{max-width:320px;gap:12px}.bh-faces.duo img:nth-child(2){transform:translateY(28px)}}
+.bgrid.duo{grid-template-columns:repeat(2,minmax(0,1fr));max-width:860px}.bgrid.duo .bm{display:grid;grid-template-columns:110px 1fr;align-items:center;column-gap:22px;padding:22px}.bgrid.duo .bm img{width:110px;height:110px;grid-row:span 2;margin:0}.bgrid.duo .bm b{font-size:18px;align-self:end}.bgrid.duo .bm span{align-self:start}
+@media(max-width:700px){.bgrid.duo{grid-template-columns:minmax(0,1fr);gap:12px}.bgrid.duo .bm{grid-template-columns:76px 1fr;column-gap:16px;padding:16px}.bgrid.duo .bm img{width:76px;height:76px}.bgrid.duo .bm b{font-size:16px}}
 
 /* ===================== MOBILE EXPERIENCE (phones only, <=700px) ===================== */
 @media(max-width:700px){

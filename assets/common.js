@@ -259,7 +259,7 @@ if (matchMedia('(max-width:700px)').matches) {
       st.querySelectorAll('.sx-p').forEach(p => collapse(p.querySelector('.sx-body ul'), 'What we deliver'));
       swipe(st, { hint: true });
     }
-    swipe($('.bgrid'), { sm: true, hint: true });
+    swipe($('.bgrid:not(.duo)'), { sm: true, hint: true });
     swipe($('.wwh-g'), { hint: true });
     /* brics */
     swipe($('.br-k'), { sm: true });

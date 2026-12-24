@@ -120,6 +120,28 @@
   });
 }
 
+/* language suggestion: English pages only, for visitors whose browser prefers French; never redirects */
+(() => {
+  const html = document.documentElement;
+  if ((html.lang || 'en').slice(0, 2) !== 'en') return;
+  const alt = document.querySelector('.nav .lang a[hreflang="fr"]');
+  if (!alt) return;
+  let seen = null; try { seen = localStorage.getItem('ia-lang'); } catch (e) {}
+  if (seen) return;
+  const pref = (navigator.languages || [navigator.language || '']).map(l => (l || '').slice(0, 2).toLowerCase());
+  if (pref[0] !== 'fr') return;
+  const remember = v => { try { localStorage.setItem('ia-lang', v); } catch (e) {} };
+  const b = document.createElement('div'); b.className = 'lsug'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Langue');
+  b.setAttribute('lang', 'fr');
+  const t = document.createElement('span'); t.textContent = 'Ce site existe en fran\u00e7ais.';
+  const a = document.createElement('a'); a.href = alt.getAttribute('href'); a.hreflang = 'fr'; a.textContent = 'Lire en fran\u00e7ais';
+  a.addEventListener('click', () => remember('fr'));
+  const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', 'Fermer'); x.textContent = '\u00d7';
+  x.addEventListener('click', () => { remember('en'); b.remove(); });
+  b.append(t, a, x);
+  setTimeout(() => document.body.appendChild(b), 1200);
+})();
+
 /* ===================== mobile experience (phones only) ===================== */
 if (matchMedia('(max-width:700px)').matches) {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -224,6 +246,8 @@ if (matchMedia('(max-width:700px)').matches) {
     f.innerHTML = '<a class="m-cta" href="contact.html">Start a conversation <span aria-hidden="true">\u2192</span></a>'
       + (wa && wa.getAttribute('href') ? '<a class="m-wa" href="' + wa.getAttribute('href') + '" target="_blank" rel="noopener">WhatsApp us</a>' : '')
       + (mail ? '<small>' + mail.textContent + '</small>' : '');
+    const lg = $('.nav .lang');
+    if (lg) { const c = lg.cloneNode(true); c.classList.add('m-lang'); const NM = { en: 'English', fr: 'Fran\u00e7ais', ar: '\u0627\u0644\u0639\u0631\u0628\u064a\u0629' }; c.querySelectorAll('a,span').forEach(e => { if (NM[e.lang]) e.textContent = NM[e.lang]; }); f.prepend(c); }
     links.appendChild(f);
   }
 
@@ -236,6 +260,10 @@ if (matchMedia('(max-width:700px)').matches) {
       swipe(st, { hint: true });
     }
     swipe($('.bgrid'), { sm: true, hint: true });
+    swipe($('.wwh-g'), { hint: true });
+    /* brics */
+    swipe($('.br-k'), { sm: true });
+    swipe($('.br-o'), { hint: true });
     /* about */
     swipe($('.tl'));
     swipe($('.val-g'), { hint: true });

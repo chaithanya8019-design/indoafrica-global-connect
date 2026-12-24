@@ -19,6 +19,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js');</script>
+<script>(function(){if(!matchMedia("(max-width:700px)").matches)return;var M=" ab-industry cl-advisory cl-agri cl-culture cl-education cl-energy cl-health cl-logistics cl-port cl-sport cl-tech cl-urban ev-reception ev-summit hero-about hero-projects hero-services net-africa net-global net-india pj-bravo pj-nafaso pj-processing pj-rice-field sec-culture sec-digital-2 sec-digital sec-energy sec-food sec-infra sec-people sv-access sv-delegation sv-invest sv-market sv-setup sv-structure ";var r=function(v){return v.replace(/assets\/([a-z0-9-]+)\.jpg/g,function(m,k){return M.indexOf(" "+k+" ")>-1?"assets/m/"+k+".jpg":m})};var f=function(n){["style","data-src"].forEach(function(a){var v=n.getAttribute(a);if(v&&v.indexOf("assets/")>-1)n.setAttribute(a,r(v))})};new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){f(n);n.querySelectorAll("[style],[data-src]").forEach(f)}})})}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
+<script>(function(){if(!matchMedia("(max-width:700px)").matches)return;var M=" ab-industry cl-advisory cl-agri cl-culture cl-education cl-energy cl-health cl-logistics cl-port cl-sport cl-tech cl-urban ev-reception ev-summit hero-about hero-projects hero-services net-africa net-global net-india pj-bravo pj-nafaso pj-processing pj-rice-field sec-culture sec-digital-2 sec-digital sec-energy sec-food sec-infra sec-people sv-access sv-delegation sv-invest sv-market sv-setup sv-structure ";var r=function(v){return v.replace(/assets\/([a-z0-9-]+)\.jpg/g,function(m,k){return M.indexOf(" "+k+" ")>-1?"assets/m/"+k+".jpg":m})};var f=function(n){["style","data-src"].forEach(function(a){var v=n.getAttribute(a);if(v&&v.indexOf("assets/")>-1)n.setAttribute(a,r(v))})};new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){f(n);n.querySelectorAll("[style],[data-src]").forEach(f)}})})}).observe(document.documentElement,{childList:true,subtree:true});})();</script>
 </head>
 <body>
 <div id="bar"></div>
@@ -446,8 +448,8 @@
   if (window.THREE && window.LAND) {
     try {
       const T = THREE;
-      const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+      const MOB = matchMedia('(max-width:700px)').matches; const renderer = new T.WebGLRenderer({ antialias: !MOB, alpha: true, powerPreference: MOB ? 'low-power' : 'default' });
+      renderer.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.5 : 2));
       host.prepend(renderer.domElement);
       $('#gfb').remove();
       const scene = new T.Scene();

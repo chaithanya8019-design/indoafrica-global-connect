@@ -932,6 +932,10 @@ dialog.bio[open]{animation:bioin .55s cubic-bezier(.2,.7,.2,1)}
 .ab3-proc .steps{margin-top:clamp(32px,4vw,56px)}
 @media(max-width:860px){.ab3-g{grid-template-columns:minmax(0,1fr)}.ox-2{grid-template-columns:1fr}}
 @media(max-width:700px){.ox>summary{gap:12px;padding:16px 2px}.ox-b{padding:0 2px 22px 0}.ox-i{width:36px;height:36px}.ab3-f li{font-size:13px}}
+.ab3-v{margin:0 0 22px;padding:20px 22px;border-radius:18px;background:color-mix(in srgb,var(--terra,#c4532d) 8%,#fff);border-left:3px solid var(--terra,#c4532d)}
+.ab3-v p{margin:0;font:400 clamp(20px,1.7vw,25px)/1.35 "Instrument Serif",Georgia,serif;color:var(--navy)}
+.ox-h{font:800 clamp(18px,1.5vw,21px)/1.25 Archivo,sans-serif;color:var(--navy);margin:0 0 12px}
+.ox-l li:has(>b:only-child){padding-top:2px;padding-bottom:2px}
 
 /* ===================== MOBILE EXPERIENCE (phones only, <=700px) ===================== */
 @media(max-width:700px){

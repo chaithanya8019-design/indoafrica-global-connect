@@ -850,6 +850,7 @@ dialog.bio[open]{animation:bioin .55s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:960px){.bgrid.duo.trio{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.bh-faces.duo.trio{max-width:340px;gap:10px}.bgrid.duo.trio .bm{grid-template-columns:76px 1fr}.bgrid.duo.trio .bm img{width:76px;height:76px}}
 .bh-faces.duo.trio img:nth-child(n){transform:none}.bh-faces.duo.trio img:hover{transform:translateY(-6px) scale(1.03)}
+@media(min-width:961px) and (max-width:1240px){.bgrid.duo.trio .bm{grid-template-columns:64px minmax(0,1fr);column-gap:14px}.bgrid.duo.trio .bm img{width:64px;height:64px}.bgrid.duo.trio .bm b{font-size:14.5px}}
 
 /* ===================== MOBILE EXPERIENCE (phones only, <=700px) ===================== */
 @media(max-width:700px){

@@ -305,7 +305,8 @@ if (matchMedia('(max-width:700px)').matches) {
     $$('.lead-s').forEach(ls => {
       const d = ls.querySelector('details.rm'); if (!d) return;
       const ps = [...d.parentElement.querySelectorAll(':scope > p')].slice(1);
-      ps.reverse().forEach(p => d.querySelector('summary').after(p));
+      const ob = d.querySelector('.ox-b');
+      ps.reverse().forEach(p => ob ? ob.prepend(p) : d.querySelector('summary').after(p));
     });
     swipe($('.bc-g'), { hint: true });
     /* projects */

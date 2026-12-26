@@ -936,6 +936,21 @@ dialog.bio[open]{animation:bioin .55s cubic-bezier(.2,.7,.2,1)}
 .ab3-v p{margin:0;font:400 clamp(20px,1.7vw,25px)/1.35 "Instrument Serif",Georgia,serif;color:var(--navy)}
 .ox-h{font:800 clamp(18px,1.5vw,21px)/1.25 Archivo,sans-serif;color:var(--navy);margin:0 0 12px}
 .ox-l li:has(>b:only-child){padding-top:2px;padding-bottom:2px}
+.ox-tag{display:inline-block;margin-left:10px;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--terra,#c4532d) 14%,#fff);color:var(--terra,#c4532d);font:700 10.5px/1.4 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;font-style:normal}
+.svs:has(>.sv-ox){display:block;margin-top:clamp(28px,4vw,48px)}
+.sv-ox{scroll-margin-top:130px}
+.sv-ox .ox-b .sv2-p{margin:12px 0 18px}
+.sv-ox:target>summary{background:color-mix(in srgb,var(--terra,#c4532d) 7%,transparent)}
+.ox-sub .ey2{margin-bottom:10px}
+.ox-b .ww-s{margin-top:16px}
+.ox-rm{margin-top:18px}
+.ox-rm>summary{padding:14px 4px}
+.ox-rm .ox-t b{font-size:16px;color:var(--terra,#c4532d)}
+.ox-rm .c,.ox-rm .o{display:none}
+.wws .ww-t>.ox{margin-top:22px}
+.br-src .ox-t b{font-size:17px}
+details.rm.ox-rm>summary{display:grid;margin:0;font:inherit;color:inherit}details.rm.ox-rm>summary::after{display:none}
+.about .body .ab3-lead{font:600 clamp(18px,1.4vw,21px)/1.45 Archivo,sans-serif;color:var(--navy);margin:0 0 14px}
 
 /* ===================== MOBILE EXPERIENCE (phones only, <=700px) ===================== */
 @media(max-width:700px){
@@ -1062,4 +1077,8 @@ dialog.bio[open]{animation:bioin .55s cubic-bezier(.2,.7,.2,1)}
   .ab3-proc .st .dot{width:36px;height:36px;font-size:14px;grid-row:span 2;margin:0}
   .ab3-proc .st h3{margin:4px 0 4px;font-size:18px}
   .ab3-proc .st p{grid-column:2;margin:0}
+}
+@media(max-width:700px){
+  .m-tg{display:flex!important;width:100%!important;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:14px 2px;border:0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);border-bottom:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:0;background:none;font:800 15px/1.2 Archivo,sans-serif}
+  .m-tg svg{width:36px!important;height:36px!important;padding:9px;border-radius:50%;border:1.5px solid currentColor;box-sizing:border-box;flex:none}
 }

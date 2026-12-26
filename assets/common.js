@@ -267,7 +267,26 @@ if (matchMedia('(max-width:700px)').matches) {
     /* about */
     swipe($('.tl'));
     swipe($('.val-g'), { hint: true });
-    $$('.ab2 .lead').forEach(clamp);
+    const group = sib => {
+      if (!sib.length) return;
+      if (sib.length < 2) return clamp(sib[0]);
+      const p = sib[0], rest = sib.slice(1);
+      rest.forEach(x => x.classList.add('m-xp'));
+      p.classList.add('m-clamp');
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'm-tg'; b.setAttribute('aria-expanded', 'false');
+      b.innerHTML = `<span>Read more</span>${CHEV}`;
+      sib[sib.length - 1].after(b);
+      b.addEventListener('click', () => {
+        const o = p.classList.toggle('m-show');
+        rest.forEach(x => x.classList.toggle('m-xp', !o));
+        b.setAttribute('aria-expanded', o); b.firstChild.textContent = o ? 'Show less' : 'Read more';
+      });
+    };
+    const seen = new Set();
+    $$('.ab2 .lead').forEach(p => { if (seen.has(p.parentElement)) return; seen.add(p.parentElement); group([...p.parentElement.querySelectorAll(':scope > .lead')]); });
+    $$('.ab-story .body').forEach(d => group([...d.querySelectorAll(':scope > p')]));
+    swipe($('.pillars.p5'), { hint: true });
     /* services: title, objective and outcome up front; details on tap */
     $$('.sv').forEach(sv => {
       const body = sv.children[1]; if (!body) return;

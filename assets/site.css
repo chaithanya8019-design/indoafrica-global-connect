@@ -845,6 +845,11 @@ dialog.bio[open]{animation:bioin .55s cubic-bezier(.2,.7,.2,1)}
 @media(max-width:700px){.bgrid.duo{grid-template-columns:minmax(0,1fr);gap:12px}.bgrid.duo .bm{grid-template-columns:76px 1fr;column-gap:16px;padding:16px}.bgrid.duo .bm img{width:76px;height:76px}.bgrid.duo .bm b{font-size:16px}}
 @media(min-width:961px){.hero h1{font-size:clamp(40px,4.5vw,68px)}}
 .ev-g:has(> .ev:only-child){grid-template-columns:minmax(0,1fr);max-width:760px}
+.bh-faces.duo.trio{grid-template-columns:repeat(3,minmax(0,1fr));max-width:560px;gap:14px}
+.bgrid.duo.trio{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}.bgrid.duo.trio .bm{grid-template-columns:84px 1fr;column-gap:16px}.bgrid.duo.trio .bm img{width:84px;height:84px}
+@media(max-width:960px){.bgrid.duo.trio{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.bh-faces.duo.trio{max-width:340px;gap:10px}.bgrid.duo.trio .bm{grid-template-columns:76px 1fr}.bgrid.duo.trio .bm img{width:76px;height:76px}}
+.bh-faces.duo.trio img:nth-child(n){transform:none}.bh-faces.duo.trio img:hover{transform:translateY(-6px) scale(1.03)}
 
 /* ===================== MOBILE EXPERIENCE (phones only, <=700px) ===================== */
 @media(max-width:700px){

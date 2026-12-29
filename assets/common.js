@@ -1,6 +1,6 @@
 {
   // Contact settings shared by every page.
-  const CONFIG = { email: "indoafricaglobalconnect@gmail.com", whatsapp: "32497770163", phone: "+32 497 77 01 63", cin: "U70200TS2025PTC204901" };
+  const CONFIG = { email: "info@indoafricaglobalconnect.com", whatsapp: "32497770163", phone: "+32 497 77 01 63", cin: "U70200TS2025PTC204901" };
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
